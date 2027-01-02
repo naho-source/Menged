@@ -1,6 +1,4 @@
 const $ = selector => document.querySelector(selector);
-const topics = [['All topics','ሁሉም'],['Newcomers','ለአዲስ መጤዎች'],['Education','ትምህርት'],['Jobs','ሥራ'],['Health','ጤና'],['Daily needs','የዕለት ተዕለት ፍላጎቶች']];
-const areas = {DMV:['All areas','ሁሉም አካባቢዎች'],DC:['Washington, DC','ዋሽንግተን ዲሲ'],MD:['Maryland','ሜሪላንድ'],VA:['Virginia','ቨርጂኒያ']};
 const colors = ['', '#d8efdf','#ffedbd','#e2e9ff','#ffe2dc','#ebe5fa'];
 let lang = 0, topic = 0, resources = [];
 const t = (en,am) => lang ? am : en;
@@ -9,15 +7,9 @@ function element(tag, text) {
   node.textContent = text;
   return node;
 }
-function matches(item,area,query) {
-  if (topic && item.topic !== topic) return false;
-  if (area !== 'DMV' && item.area !== 'DMV' && item.area !== area) return false;
-  const words = [item.name,item.area,...areas[item.area],...topics[item.topic],...item.info,item.tags].join(' ').toLowerCase();
-  return query.trim().toLowerCase().split(/\s+/).every(word => words.includes(word));
-}
 function render() {
   const cards = $('#cards');
-  const results = resources.filter(item => matches(item,$('select').value,$('input').value));
+  const results = resources.filter(item => matches(item,$('select').value,$('input').value,topic));
   $('#clear').hidden = !topic && !$('input').value && $('select').value === 'DMV';
   $('h2').textContent = t(results.length + (results.length===1?' resource':' resources'),results.length+(results.length===1?' የአገልግሎት ምንጭ':' የአገልግሎት ምንጮች'));
   cards.replaceChildren();
