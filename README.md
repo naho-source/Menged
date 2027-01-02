@@ -11,3 +11,9 @@ Run `python -m http.server 8000 --directory dist` and visit http://localhost:800
 ## Community test
 
 Ask three people individually what they last needed help finding. Let them try the guide on a phone without hints. Record the search terms, missed results and unclear translations without names or personal details. Check provider links and confirm language support before making any promises.
+
+## Day 2
+
+I added three library programs for English conversation in Prince George’s County, DC and Fairfax. I linked to the library calendars so people can find current meeting dates. Search now handles punctuation, accents and both ሥራ and ስራ.
+
+Run the search checks with `node search.test.js`.
